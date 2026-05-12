@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — GreenEra</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Login_Css.css">
+</head>
+<body>
+
+    <div class="bg-circles">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <a href="Uprak_Greenera.html" class="back-link">
+                <i class="fa fa-arrow-left"></i> Kembali
+            </a>
+
+            <div class="brand">
+                <span class="brand-name">GreenEra</span>
+                <p class="brand-sub">Masuk ke akunmu</p>
+            </div>
+
+            <form>
+                <div class="input-group">
+                    <i class="fa fa-user"></i>
+                    <input type="text" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                    <i class="fa fa-eye toggle-pass"></i>
+                </div>
+
+                <div class="forgot">
+                    <a href="#">Lupa password?</a>
+                </div>
+
+                <a href="hompage_Greenera.html" class="btn-masuk">Masuk</a>
+
+                <p class="register-text">Belum punya akun? <a href="#">Daftar sekarang</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.querySelector('.toggle-pass');
+        const passInput = document.querySelector('input[type="password"]');
+        toggle.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            toggle.classList.toggle('fa-eye');
+            toggle.classList.toggle('fa-eye-slash');
+        });
+    </script>
+
+</body>
+</html>

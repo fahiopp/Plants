@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEra — Toko Tanaman Hias</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="hompage.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="Uprak_Greenera.html" class="logo">GreenEra</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#kategori">Kategori</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="blackmarket.html" class="nav-bm">☠ Black Market</a></li>
+        </ul>
+        <div class="nav-right">
+            <i class="fa fa-search"></i>
+            <!-- KERANJANG DENGAN BADGE -->
+            <a href="checkout.html" style="position:relative;text-decoration:none">
+                <i class="fa fa-shopping-basket" style="color:var(--text-muted);font-size:14px"></i>
+                <span id="cartBadge" style="
+                    display:none;
+                    position:absolute;
+                    top:-7px; right:-8px;
+                    background:var(--green-primary);
+                    color:#0d1a0f;
+                    font-size:9px;
+                    font-weight:700;
+                    width:16px; height:16px;
+                    border-radius:50%;
+                    align-items:center;
+                    justify-content:center">0</span>
+            </a>
+            <a href="Login_Greenera.html" class="btn-logout">Keluar</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="circle c1"></div>
+            <div class="circle c2"></div>
+            <div class="circle c3"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-badge">🌿 Toko Tanaman Hias Terpercaya</span>
+            <h1>Temukan Tanaman Hias<br><span>Terbaik untukmu</span></h1>
+            <p>Bikin rumahmu lebih segar, hijau, dan indah bersama GreenEra.</p>
+            <div class="hero-btns">
+                <a href="#produk" class="btn-primary">Belanja Sekarang</a>
+                <a href="#kategori" class="btn-outline">Lihat Kategori</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="kategori" id="kategori">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Jelajahi</span>
+                <h2>Kategori Tanaman</h2>
+            </div>
+            <div class="kategori-grid">
+                <a href="bagian_kaktus.html" class="kategori-card">
+                    <span class="kat-icon">🌵</span>
+                    <span class="kat-name">Kaktus</span>
+                </a>
+                <a href="daun_hias.html" class="kategori-card">
+                    <span class="kat-icon">🌿</span>
+                    <span class="kat-name">Daun Hias</span>
+                </a>
+                <a href="bunga.html" class="kategori-card">
+                    <span class="kat-icon">🌸</span>
+                    <span class="kat-name">Bunga</span>
+                </a>
+                <a href="pot.html" class="kategori-card">
+                    <span class="kat-icon">🪴</span>
+                    <span class="kat-name">Pot</span>
+                </a>
+            </div>
+
+            <div class="bm-banner">
+                <div class="bm-banner-left">
+                    <span class="bm-icon">☠</span>
+                    <div>
+                        <h3>Black Market</h3>
+                        <p>Tanaman Ultra Langka & Bernilai Tinggi</p>
+                    </div>
+                </div>
+                <a href="blackmarket.html" class="btn-bm">Masuk <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="produk" id="produk">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Pilihan Terbaik</span>
+                <h2>Produk Populer</h2>
+            </div>
+            <div class="produk-grid">
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="download(13).jpg" alt="Monstera">
+                    </div>
+                    <div class="produk-info">
+                        <h3>Monstera</h3>
+                        <p class="harga">Rp 75.000</p>
+                        <button class="btn-beli"
+                            data-nama="Monstera"
+                            data-harga="75000"
+                            data-icon="🌿"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="download(12).jpg" alt="Kaktus Mini">
+                    </div>
+                    <div class="produk-info">
+                        <h3>Kaktus Mini</h3>
+                        <p class="harga">Rp 25.000</p>
+                        <button class="btn-beli"
+                            data-nama="Kaktus Mini"
+                            data-harga="25000"
+                            data-icon="🌵"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="" alt="Anggrek">
+                        <div class="img-placeholder">🌸</div>
+                    </div>
+                    <div class="produk-info">
+                        <h3>Anggrek</h3>
+                        <p class="harga">Rp 90.000</p>
+                        <button class="btn-beli"
+                            data-nama="Anggrek"
+                            data-harga="90000"
+                            data-icon="🌸"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="download(1).jpg" alt="Melati">
+                    </div>
+                    <div class="produk-info">
+                        <h3>Melati</h3>
+                        <p class="harga">Rp 75.000</p>
+                        <button class="btn-beli"
+                            data-nama="Melati"
+                            data-harga="75000"
+                            data-icon="🌼"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="download.jpg" alt="Lily">
+                    </div>
+                    <div class="produk-info">
+                        <h3>Lily</h3>
+                        <p class="harga">Rp 25.000</p>
+                        <button class="btn-beli"
+                            data-nama="Lily"
+                            data-harga="25000"
+                            data-icon="🌷"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="produk-card">
+                    <div class="produk-img">
+                        <img src="BungaAnyelir.jpg" alt="Anyelir">
+                    </div>
+                    <div class="produk-info">
+                        <h3>Anyelir</h3>
+                        <p class="harga">Rp 90.000</p>
+                        <button class="btn-beli"
+                            data-nama="Anyelir"
+                            data-harga="90000"
+                            data-icon="🌺"
+                            onclick="addToCart(this)">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="kontak" id="kontak">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Hubungi Kami</span>
+                <h2>Ada pertanyaan?</h2>
+                <p>Kami siap membantu kamu memilih tanaman yang tepat.</p>
+            </div>
+            <div class="kontak-grid">
+                <div class="kontak-card">
+                    <i class="fa fa-envelope"></i>
+                    <span>greenera@email.com</span>
+                </div>
+                <div class="kontak-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+62 812-3456-7890</span>
+                </div>
+                <div class="kontak-card">
+                    <i class="fab fa-instagram"></i>
+                    <span>@greenera.id</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" style="
+        position:fixed; bottom:2rem; right:2rem;
+        background:var(--bg-dark-2);
+        border:0.5px solid var(--border-green);
+        border-radius:12px;
+        padding:14px 20px;
+        display:flex; align-items:center; gap:12px;
+        font-size:13.5px; color:var(--text-main);
+        box-shadow:0 8px 32px rgba(0,0,0,0.4);
+        transform:translateY(80px); opacity:0;
+        transition:all 0.35s cubic-bezier(.34,1.56,.64,1);
+        z-index:999; pointer-events:none;">
+        <span id="toastIcon" style="font-size:22px">🌿</span>
+        <div>
+            <p style="margin:0;font-weight:500" id="toastName"></p>
+            <p style="margin:0;font-size:11.5px;color:var(--text-muted)">Ditambahkan ke keranjang</p>
+        </div>
+        <a href="checkout.html" style="
+            margin-left:8px;
+            font-size:12px;
+            color:var(--green-primary);
+            text-decoration:none;
+            border:0.5px solid var(--border-green);
+            padding:5px 12px;
+            border-radius:100px;
+            pointer-events:all;
+            transition:background 0.2s"
+            onmouseover="this.style.background='rgba(126,200,127,0.1)'"
+            onmouseout="this.style.background='transparent'">
+            Lihat 🛒
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2025 GreenEra · Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        // ── CART ──
+        function addToCart(btn) {
+            const nama  = btn.dataset.nama;
+            const harga = parseInt(btn.dataset.harga);
+            const icon  = btn.dataset.icon;
+
+            let cart = JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+            const idx = cart.findIndex(i => i.nama === nama);
+
+            if (idx > -1) {
+                cart[idx].qty += 1;
+            } else {
+                cart.push({ nama, harga, icon, qty: 1 });
+            }
+
+            localStorage.setItem('greenera_cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast(nama, icon);
+
+            // Feedback tombol
+            const ori = btn.innerHTML;
+            btn.innerHTML = '✓ Ditambahkan!';
+            btn.style.background = 'var(--green-primary)';
+            btn.style.color = '#0d1a0f';
+            btn.style.borderColor = 'var(--green-primary)';
+            setTimeout(() => {
+                btn.innerHTML = ori;
+                btn.style.background = '';
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }, 1500);
+        }
+
+        function updateCartBadge() {
+            const cart  = JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.qty, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) {
+                badge.textContent = total;
+                badge.style.display = total > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // ── TOAST ──
+        let toastTimer;
+        function showToast(nama, icon) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastName').textContent = nama;
+            document.getElementById('toastIcon').textContent = icon;
+
+            toast.style.transform = 'translateY(0)';
+            toast.style.opacity   = '1';
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.transform = 'translateY(80px)';
+                toast.style.opacity   = '0';
+            }, 2800);
+        }
+
+        // ── INIT ──
+        updateCartBadge();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEra — Koleksi Kaktus</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="bagiankaktus.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="Uprak_Greenera.html" class="logo">GreenEra</a>
+        <ul class="nav-links">
+            <li><a href="Uprak_Greenera.html">Home</a></li>
+            <li><a href="Uprak_Greenera.html#produk">Produk</a></li>
+            <li><a href="Uprak_Greenera.html#kategori" class="active">Kategori</a></li>
+            <li><a href="Uprak_Greenera.html#kontak">Kontak</a></li>
+        </ul>
+        <div class="nav-right">
+    <i class="fa fa-search"></i>
+    <a href="checkout.html" style="position:relative;text-decoration:none">
+        <i class="fa fa-shopping-basket" style="color:var(--text-muted);font-size:14px"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-7px;right:-8px;
+            background:var(--green-primary);color:#0d1a0f;font-size:9px;font-weight:700;
+            width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center">0</span>
+    </a>
+    <a href="Login_Greenera.html" class="btn-logout">Keluar</a>
+</div>
+    </nav>
+
+    <section class="hero-kaktus">
+        <div class="hero-bg">
+            <div class="circle c1"></div>
+            <div class="circle c2"></div>
+            <div class="circle c3"></div>
+        </div>
+        <div class="breadcrumb">
+            <a href="Uprak_Greenera.html">Home</a>
+            <i class="fa fa-chevron-right"></i>
+            <a href="Uprak_Greenera.html#kategori">Kategori</a>
+            <i class="fa fa-chevron-right"></i>
+            <span>Kaktus</span>
+        </div>
+        <div class="hero-content">
+            <span class="hero-badge">🌵 Koleksi Eksklusif</span>
+            <h1>Dunia <span>Kaktus</span><br>GreenEra</h1>
+            <p>Tanaman tahan banting, minim perawatan, dan tampil cantik di mana saja.</p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-num">12+</span>
+                <span class="stat-label">Varian Kaktus</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Tanaman Asli</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">2–5 hari</span>
+                <span class="stat-label">Pengiriman</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="section-container">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="mini">Kaktus Mini</button>
+                <button class="filter-btn" data-filter="kolom">Kaktus Kolom</button>
+                <button class="filter-btn" data-filter="bulat">Kaktus Bulat</button>
+                <button class="filter-btn" data-filter="langka">Langka</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="produk-kaktus">
+        <div class="section-container">
+            <div class="produk-grid" id="produkGrid">
+
+                <div class="produk-card" data-kategori="mini">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                        <div class="badge-tag">Terlaris</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Mini</span>
+                            <span class="stok">Stok: 24</span>
+                        </div>
+                        <h3>Kaktus Mini Cereus</h3>
+                        <p class="deskripsi">Cocok untuk meja kerja, perawatan sangat mudah.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 25.000</p>
+                            <button class="btn-beli" data-nama="Kaktus Mini Cereus" data-harga="25000" data-icon="🌵" onclick="addToCart(this)">
+                             🛒 Keranjang
+                              </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="bulat">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🪴</div>
+                        <div class="badge-tag new">Baru</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Bulat</span>
+                            <span class="stok">Stok: 15</span>
+                        </div>
+                        <h3>Golden Barrel Cactus</h3>
+                        <p class="deskripsi">Bentuk bulat menawan, duri keemasan yang eksotis.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 55.000</p>
+                            <button class="btn-beli" data-nama="Golden Barrel Cactus" data-harga="55000" data-icon="🪴" onclick="addToCart(this)">
+                       🛒 Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="kolom">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Kolom</span>
+                            <span class="stok">Stok: 8</span>
+                        </div>
+                        <h3>San Pedro Cactus</h3>
+                        <p class="deskripsi">Kaktus kolom tinggi, cocok untuk sudut ruangan besar.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 85.000</p>
+                             <button class="btn-beli" data-nama="San Pedro Cactus" data-harga="85000" data-icon="🌵" onclick="addToCart(this)">
+                              🛒 Keranjang
+                           </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="mini">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                        <div class="badge-tag">Favorit</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Mini</span>
+                            <span class="stok">Stok: 30</span>
+                        </div>
+                        <h3>Mammillaria</h3>
+                        <p class="deskripsi">Berbentuk bola kecil dengan duri putih yang lembut.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 30.000</p>
+                            <button class="btn-beli" data-nama="Mammillaria" data-harga="30000" data-icon="🌵" onclick="addToCart(this)">
+                              🛒 Keranjang
+                             </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="langka">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌺</div>
+                        <div class="badge-tag langka">Langka</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Langka</span>
+                            <span class="stok">Stok: 3</span>
+                        </div>
+                        <h3>Moon Cactus</h3>
+                        <p class="deskripsi">Warna mencolok merah & kuning, unik dan langka.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 120.000</p>
+                            <button class="btn-beli" data-nama="Moon Cactus" data-harga="120000" data-icon="🌺" onclick="addToCart(this)">
+                              🛒 Keranjang
+                             </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="bulat">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Bulat</span>
+                            <span class="stok">Stok: 12</span>
+                        </div>
+                        <h3>Echinopsis</h3>
+                        <p class="deskripsi">Kaktus bulat cantik, sering berbunga di musim tertentu.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 45.000</p>
+                              <button class="btn-beli" data-nama="Echinopsis" data-harga="45000" data-icon="🌵" onclick="addToCart(this)">
+                             🛒 Keranjang
+                              </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="kolom">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                        <div class="badge-tag new">Baru</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Kolom</span>
+                            <span class="stok">Stok: 6</span>
+                        </div>
+                        <h3>Blue Myrtle Cactus</h3>
+                        <p class="deskripsi">Warna kebiruan alami, tampilan modern dan elegan.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 95.000</p>
+                            <button class="btn-beli" data-nama="Blue Myrtle Cactus" data-harga="95000" data-icon="🌵" onclick="addToCart(this)">
+                               🛒 Keranjang
+                             </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="mini">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Kaktus Mini</span>
+                            <span class="stok">Stok: 18</span>
+                        </div>
+                        <h3>Fairy Castle Cactus</h3>
+                        <p class="deskripsi">Bentuk seperti menara kastil, tampak artistik di meja.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 35.000</p>
+                            <button class="btn-beli" data-nama="Fairy Castle Cactus" data-harga="35000" data-icon="🌵" onclick="addToCart(this)">
+    🛒 Keranjang
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produk-card" data-kategori="langka">
+                    <div class="produk-img">
+                        <div class="img-placeholder">🌵</div>
+                        <div class="badge-tag langka">Langka</div>
+                    </div>
+                    <div class="produk-info">
+                        <div class="produk-meta">
+                            <span class="kategori-tag">Langka</span>
+                            <span class="stok">Stok: 2</span>
+                        </div>
+                        <h3>Spiral Cactus</h3>
+                        <p class="deskripsi">Duri berputar spiral, menjadi pusat perhatian ruangan.</p>
+                        <div class="produk-footer">
+                            <p class="harga">Rp 150.000</p>
+                            <button class="btn-beli" data-nama="Spiral Cactus" data-harga="150000" data-icon="🌵" onclick="addToCart(this)">
+                            🛒 Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <span>🌵</span>
+                <p>Tidak ada kaktus di kategori ini.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tips-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Panduan</span>
+                <h2>Tips Merawat Kaktus</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tips-card">
+                    <span class="tips-icon">☀️</span>
+                    <h4>Sinar Matahari</h4>
+                    <p>Taruh di tempat yang terkena cahaya langsung 4–6 jam per hari.</p>
+                </div>
+                <div class="tips-card">
+                    <span class="tips-icon">💧</span>
+                    <h4>Penyiraman</h4>
+                    <p>Siram hanya saat tanah benar-benar kering, jangan berlebihan.</p>
+                </div>
+                <div class="tips-card">
+                    <span class="tips-icon">🪨</span>
+                    <h4>Media Tanam</h4>
+                    <p>Gunakan tanah berpasir atau campuran khusus kaktus dan sukulen.</p>
+                </div>
+                <div class="tips-card">
+                    <span class="tips-icon">🌡️</span>
+                    <h4>Suhu</h4>
+                    <p>Kaktus tumbuh optimal pada suhu 18–35°C, hindari kelembapan tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="back-section">
+        <div class="section-container">
+            <a href="Uprak_Greenera.html#kategori" class="btn-back">
+                <i class="fa fa-arrow-left"></i> Kembali ke Semua Kategori
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 GreenEra · Semua hak dilindungi</p>
+    </footer>
+
+    <!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:2rem;right:2rem;background:#111c13;
+    border:0.5px solid var(--border-green);border-radius:12px;padding:14px 20px;
+    display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--text-main);
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;
+    transition:all 0.35s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;">
+    <span id="toastIcon" style="font-size:22px">🌵</span>
+    <div>
+        <p style="margin:0;font-weight:500" id="toastName"></p>
+        <p style="margin:0;font-size:11.5px;color:var(--text-muted)">Ditambahkan ke keranjang</p>
+    </div>
+    <a href="checkout.html" style="margin-left:8px;font-size:12px;color:var(--green-primary);
+        text-decoration:none;border:0.5px solid var(--border-green);padding:5px 12px;
+        border-radius:100px;pointer-events:all;transition:background 0.2s">Lihat 🛒</a>
+</div>
+
+<script>
+    function addToCart(btn) {
+        const nama  = btn.dataset.nama;
+        const harga = parseInt(btn.dataset.harga);
+        const icon  = btn.dataset.icon;
+        let cart = JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+        const idx = cart.findIndex(i => i.nama === nama);
+        if (idx > -1) { cart[idx].qty += 1; }
+        else { cart.push({ nama, harga, icon, qty: 1 }); }
+        localStorage.setItem('greenera_cart', JSON.stringify(cart));
+        updateCartBadge();
+        showToast(nama, icon);
+        const ori = btn.innerHTML;
+        btn.innerHTML = '✓ Ditambahkan!';
+        btn.style.background = 'var(--green-primary)';
+        btn.style.color = '#0d1a0f';
+        setTimeout(() => { btn.innerHTML = ori; btn.style.background = ''; btn.style.color = ''; }, 1500);
+    }
+
+    function updateCartBadge() {
+        const cart  = JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+        const total = cart.reduce((s, i) => s + i.qty, 0);
+        const badge = document.getElementById('cartBadge');
+        if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+    }
+
+    let toastTimer;
+    function showToast(nama, icon) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastName').textContent = nama;
+        document.getElementById('toastIcon').textContent = icon;
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.style.transform = 'translateY(80px)';
+            toast.style.opacity = '0';
+        }, 2800);
+    }
+
+    // Filter (existing)
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.produk-card');
+    const emptyState = document.getElementById('emptyState');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            let visible = 0;
+            cards.forEach(card => {
+                const match = filter === 'all' || card.dataset.kategori === filter;
+                card.style.display = match ? 'flex' : 'none';
+                card.style.flexDirection = match ? 'column' : '';
+                if (match) visible++;
+            });
+            emptyState.style.display = visible === 0 ? 'flex' : 'none';
+        });
+    });
+
+    updateCartBadge();
+</script>
+
+</body>
+</html>

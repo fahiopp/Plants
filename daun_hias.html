@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEra — Daun Hias</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --green-primary: #7ec87f;
+            --green-light: #98d699;
+            --bg-dark: #0d1a0f;
+            --bg-dark-2: #111c13;
+            --text-main: #e8f0e9;
+            --text-muted: rgba(232, 240, 233, 0.5);
+            --text-dim: rgba(232, 240, 233, 0.35);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-green: rgba(126, 200, 127, 0.22);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(13, 26, 15, 0.92) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 0.5px solid var(--border);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--green-primary) !important;
+        }
+
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--green-primary) !important;
+        }
+
+        .btn-keluar {
+            font-size: 12.5px;
+            color: var(--text-dim) !important;
+            border: 0.5px solid var(--border);
+            padding: 5px 16px;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-keluar:hover {
+            color: var(--green-primary) !important;
+            border-color: var(--border-green);
+        }
+
+        .navbar-toggler {
+            border-color: var(--border-green);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* HERO */
+        .hero-section {
+            background: var(--bg-dark);
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45,120,50,0.18) 0%, transparent 70%);
+            top: -150px; left: -150px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45,120,50,0.13) 0%, transparent 70%);
+            bottom: -100px; right: -100px;
+            animation: pulse 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--green-primary);
+            border: 0.5px solid var(--border-green);
+            background: rgba(126, 200, 127, 0.07);
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.7s 0.2s both;
+        }
+
+        .hero-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-main);
+            animation: fadeUp 0.7s 0.35s both;
+        }
+
+        .hero-section h1 span { color: var(--green-primary); }
+
+        .hero-section p {
+            font-size: 15px;
+            color: var(--text-muted);
+            animation: fadeUp 0.7s 0.5s both;
+        }
+
+        .hero-stats {
+            display: inline-flex;
+            align-items: center;
+            gap: 2rem;
+            background: rgba(255,255,255,0.025);
+            border: 0.5px solid var(--border);
+            border-radius: 100px;
+            padding: 1rem 2.5rem;
+            margin-top: 2rem;
+            animation: fadeUp 0.7s 0.65s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--green-primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+
+        .stat-divider {
+            width: 0.5px;
+            height: 32px;
+            background: var(--border);
+        }
+
+        
+        .breadcrumb-custom {
+            background: transparent;
+            padding: 1rem 0 0;
+        }
+
+        .breadcrumb-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .breadcrumb-item a:hover { color: var(--green-primary); }
+        .breadcrumb-item.active { color: var(--green-primary); font-size: 12px; }
+        .breadcrumb-item + .breadcrumb-item::before { color: var(--text-dim); }
+
+        /* FILTER */
+        .filter-section {
+            background: var(--bg-dark-2);
+            border-top: 0.5px solid var(--border);
+            border-bottom: 0.5px solid var(--border);
+            padding: 1.75rem 0;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 0.5px solid var(--border);
+            border-radius: 100px;
+            padding: 7px 18px;
+            font-size: 13px;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-green);
+            color: var(--green-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--green-primary);
+            border-color: var(--green-primary);
+            color: var(--bg-dark);
+            font-weight: 500;
+        }
+
+        /* PRODUK SECTION */
+        .produk-section {
+            background: var(--bg-dark);
+            padding: 4rem 0 5rem;
+        }
+
+        /* CARD BOOTSTRAP OVERRIDE */
+        .card {
+            background: rgba(17, 28, 19, 0.75);
+            border: 0.5px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+            animation: fadeUp 0.5s both;
+            height: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--border-green);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(126, 200, 127, 0.08);
+        }
+
+        .card-img-top {
+            height: 190px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.025);
+        }
+
+        .card-img-placeholder {
+            height: 190px;
+            background: rgba(255,255,255,0.025);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            background: radial-gradient(circle at center, rgba(126,200,127,0.08), transparent 70%);
+            position: relative;
+        }
+
+        .card-body { padding: 1.25rem; }
+
+        .card-kategori {
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--green-primary);
+        }
+
+        .card-stok {
+            font-size: 10.5px;
+            color: var(--text-dim);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .card-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .card-harga {
+            font-size: 15px;
+            color: var(--green-primary);
+            font-weight: 500;
+        }
+
+        .btn-beli {
+            background: transparent;
+            color: var(--text-main);
+            border: 0.5px solid var(--border);
+            border-radius: 100px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-beli:hover {
+            background: var(--green-primary);
+            border-color: var(--green-primary);
+            color: var(--bg-dark);
+        }
+
+        /* BADGE */
+        .badge-card {
+            position: absolute;
+            top: 11px; left: 11px;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--bg-dark);
+            background: var(--green-primary);
+            padding: 4px 10px;
+            border-radius: 100px;
+            z-index: 2;
+        }
+
+        .badge-card.baru { background: #7ec8c8; }
+        .badge-card.langka { background: #c89e7e; }
+
+        /* CARD DELAY ANIMATION */
+        .card-delay-1 { animation-delay: 0.05s; }
+        .card-delay-2 { animation-delay: 0.10s; }
+        .card-delay-3 { animation-delay: 0.15s; }
+        .card-delay-4 { animation-delay: 0.20s; }
+        .card-delay-5 { animation-delay: 0.25s; }
+        .card-delay-6 { animation-delay: 0.30s; }
+        .card-delay-7 { animation-delay: 0.35s; }
+        .card-delay-8 { animation-delay: 0.40s; }
+        .card-delay-9 { animation-delay: 0.45s; }
+
+        /* TIPS SECTION */
+        .tips-section {
+            background: var(--bg-dark-2);
+            border-top: 0.5px solid var(--border);
+            padding: 4rem 0;
+        }
+
+        .tips-section .section-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--green-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .tips-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--text-main);
+        }
+
+        .tips-card {
+            background: rgba(255,255,255,0.025);
+            border: 0.5px solid var(--border);
+            border-radius: 14px;
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            transition: border-color 0.25s, transform 0.2s;
+            height: 100%;
+        }
+
+        .tips-card:hover {
+            border-color: var(--border-green);
+            transform: translateY(-4px);
+        }
+
+        .tips-icon { font-size: 28px; margin-bottom: 0.75rem; display: block; }
+        .tips-card h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 0.5rem; }
+        .tips-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+        /* BACK SECTION */
+        .back-section {
+            background: var(--bg-dark);
+            border-top: 0.5px solid var(--border);
+            padding: 2.5rem 0;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border: 0.5px solid var(--border);
+            padding: 9px 22px;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--green-primary);
+            border-color: var(--border-green);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 0;
+            color: var(--text-dim);
+        }
+
+        .empty-state span { font-size: 48px; opacity: 0.4; display: block; margin-bottom: 1rem; }
+        .empty-state p { font-size: 14px; }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg-dark);
+            border-top: 0.5px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-dim);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Uprak_Greenera.html">GreenEra</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="Uprak_Greenera.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Uprak_Greenera.html#produk">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Uprak_Greenera.html#kategori">Kategori</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Uprak_Greenera.html#kontak">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fa fa-search" style="color:var(--text-muted);cursor:pointer"></i>
+                    <i class="fa fa-shopping-basket" style="color:var(--text-muted);cursor:pointer"></i>
+                    <a href="Login_Greenera.html" class="btn-keluar">Keluar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container position-relative" style="z-index:2">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-custom justify-content-center">
+                    <li class="breadcrumb-item"><a href="Uprak_Greenera.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="Uprak_Greenera.html#kategori">Kategori</a></li>
+                    <li class="breadcrumb-item active">Daun Hias</li>
+                </ol>
+            </nav>
+            <span class="hero-badge">🌿 Koleksi Daun Hias</span>
+            <h1>Koleksi <span>Daun Hias</span><br>GreenEra</h1>
+            <p class="mt-3 mb-0">Tanaman daun cantik untuk memperindah rumah dan ruang kerjamu.</p>
+            <div class="hero-stats">
+                <div class="text-center">
+                    <span class="stat-num">15+</span>
+                    <span class="stat-label">Varian Daun</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="text-center">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Tanaman Asli</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="text-center">
+                    <span class="stat-num">2–5 hari</span>
+                    <span class="stat-label">Pengiriman</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <button class="filter-btn active" data-f="all">Semua</button>
+                <button class="filter-btn" data-f="tropis">Tropis</button>
+                <button class="filter-btn" data-f="variegata">Variegata</button>
+                <button class="filter-btn" data-f="gantung">Gantung</button>
+                <button class="filter-btn" data-f="meja">Tanaman Meja</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="produk-section">
+        <div class="container">
+            <div class="row g-4" id="produkGrid">
+
+                <!-- CARD 1 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="tropis">
+                    <div class="card card-delay-1">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌿</span>
+                            <span class="badge-card">Terlaris</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Tropis</span>
+                                <span class="card-stok">Stok: 20</span>
+                            </div>
+                            <h5 class="card-title">Monstera Deliciosa</h5>
+                            <p class="card-text flex-grow-1">Daun berlubang ikonik, cocok untuk sudut ruangan bergaya tropis modern.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 75.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="variegata">
+                    <div class="card card-delay-2">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🍃</span>
+                            <span class="badge-card baru">Baru</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Variegata</span>
+                                <span class="card-stok">Stok: 8</span>
+                            </div>
+                            <h5 class="card-title">Pothos Marble Queen</h5>
+                            <p class="card-text flex-grow-1">Daun hijau bermotif putih marmer, mudah dirawat dan tumbuh cepat.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 45.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="meja">
+                    <div class="card card-delay-3">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌱</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Tanaman Meja</span>
+                                <span class="card-stok">Stok: 35</span>
+                            </div>
+                            <h5 class="card-title">Peace Lily</h5>
+                            <p class="card-text flex-grow-1">Daun hijau gelap mengkilap, menyerap polutan udara dalam ruangan.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 55.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="gantung">
+                    <div class="card card-delay-4">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌿</span>
+                            <span class="badge-card">Favorit</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Gantung</span>
+                                <span class="card-stok">Stok: 22</span>
+                            </div>
+                            <h5 class="card-title">String of Pearls</h5>
+                            <p class="card-text flex-grow-1">Sukulen gantung berbentuk mutiara hijau, cantik digantung di dekat jendela.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 65.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="tropis">
+                    <div class="card card-delay-5">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🍃</span>
+                            <span class="badge-card baru">Baru</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Tropis</span>
+                                <span class="card-stok">Stok: 14</span>
+                            </div>
+                            <h5 class="card-title">Calathea Orbifolia</h5>
+                            <p class="card-text flex-grow-1">Daun lebar berpola garis perak elegan, cocok untuk ruangan minimalis.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 85.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="variegata">
+                    <div class="card card-delay-6">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌿</span>
+                            <span class="badge-card langka">Langka</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Variegata</span>
+                                <span class="card-stok">Stok: 5</span>
+                            </div>
+                            <h5 class="card-title">Philodendron Pink Princess</h5>
+                            <p class="card-text flex-grow-1">Daun hijau tua dengan cipratan warna merah muda, sangat diminati kolektor.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 250.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 7 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="meja">
+                    <div class="card card-delay-7">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌱</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Tanaman Meja</span>
+                                <span class="card-stok">Stok: 28</span>
+                            </div>
+                            <h5 class="card-title">ZZ Plant</h5>
+                            <p class="card-text flex-grow-1">Daun tebal mengkilap, tahan kondisi cahaya rendah dan jarang disiram.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 70.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 8 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="gantung">
+                    <div class="card card-delay-8">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🍃</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Gantung</span>
+                                <span class="card-stok">Stok: 18</span>
+                            </div>
+                            <h5 class="card-title">Pothos Golden</h5>
+                            <p class="card-text flex-grow-1">Tanaman gantung paling mudah dirawat, daun hijau keemasan yang menawan.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 35.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 9 -->
+                <div class="col-12 col-sm-6 col-lg-4 produk-item" data-k="tropis">
+                    <div class="card card-delay-9">
+                        <div class="card-img-placeholder position-relative">
+                            <span>🌿</span>
+                            <span class="badge-card">Terlaris</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="card-kategori">Tropis</span>
+                                <span class="card-stok">Stok: 16</span>
+                            </div>
+                            <h5 class="card-title">Alocasia Zebrina</h5>
+                            <p class="card-text flex-grow-1">Batang belang seperti zebra dengan daun panah besar, tampilan dramatis dan eksotis.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="card-harga">Rp 120.000</span>
+                                <a href="checkout.html" class="btn-beli">Beli <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state d-none" id="emptyState">
+                <span>🌿</span>
+                <p>Tidak ada tanaman di kategori ini.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPS PERAWATAN -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label">Panduan</span>
+                <h2>Tips Merawat Daun Hias</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="tips-card">
+                        <span class="tips-icon">💧</span>
+                        <h4>Penyiraman</h4>
+                        <p>Siram 2–3x seminggu, pastikan tanah tidak terlalu basah agar akar tidak membusuk.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tips-card">
+                        <span class="tips-icon">☀️</span>
+                        <h4>Cahaya</h4>
+                        <p>Tempatkan di dekat jendela dengan cahaya tidak langsung untuk hasil terbaik.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tips-card">
+                        <span class="tips-icon">🌡️</span>
+                        <h4>Suhu & Kelembapan</h4>
+                        <p>Jaga suhu 18–28°C dan semprotkan air ke daun untuk menjaga kelembapan.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tips-card">
+                        <span class="tips-icon">🧴</span>
+                        <h4>Pupuk</h4>
+                        <p>Beri pupuk cair setiap 2–4 minggu sekali selama musim pertumbuhan aktif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEMBALI -->
+    <section class="back-section text-center">
+        <a href="Uprak_Greenera.html#kategori" class="btn-back">
+            <i class="fa fa-arrow-left"></i> Kembali ke Semua Kategori
+        </a>
+    </section>
+
+    <footer>
+        <p>© 2025 GreenEra · Semua hak dilindungi</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.produk-item');
+        const emptyState = document.getElementById('emptyState');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.f;
+                let visible = 0;
+                items.forEach(item => {
+                    const match = f === 'all' || item.dataset.k === f;
+                    item.style.display = match ? 'block' : 'none';
+                    if (match) visible++;
+                });
+                emptyState.classList.toggle('d-none', visible > 0);
+            });
+        });
+    </script>
+
+</body>
+</html>

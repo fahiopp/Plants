@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEra — Black Market</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="blackmarkets.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="Uprak_Greenera.html" class="logo">GreenEra</a>
+        <ul class="nav-links">
+            <li><a href="Uprak_Greenera.html">Home</a></li>
+            <li><a href="Uprak_Greenera.html#produk">Produk</a></li>
+            <li><a href="Uprak_Greenera.html#kategori">Kategori</a></li>
+            <li><a href="blackmarket.html" class="active">Black Market</a></li>
+        </ul>
+        <div class="nav-right">
+            <i class="fa fa-search"></i>
+            <a href="checkout.html" style="position:relative;text-decoration:none">
+                <i class="fa fa-shopping-basket" style="color:var(--text-muted);font-size:14px"></i>
+                <span id="cartBadge" style="display:none;position:absolute;top:-7px;right:-8px;
+                    background:#c9a84c;color:#080c08;font-size:9px;font-weight:700;
+                    width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center">0</span>
+            </a>
+            <a href="Login_Greenera.html" class="btn-logout">Keluar</a>
+        </div>
+    </nav>
+
+    <!-- ACCESS GATE -->
+    <div class="gate-overlay" id="gateOverlay">
+        <div class="gate-box">
+            <div class="gate-skull">☠️</div>
+            <h2>Akses Terbatas</h2>
+            <p> Masukkan kode akses untuk melanjutkan.</p>
+            <div class="gate-input-wrap">
+                <input type="password" id="gateInput" placeholder="Masukkan kode akses..." maxlength="20">
+                <button class="btn-gate" onclick="checkAccess()">Masuk</button>
+            </div>
+            <p class="gate-hint" id="gateHint"></p>
+            <a href="Uprak_Greenera.html" class="gate-back">← Kembali ke beranda</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="bm-content hidden" id="bmContent">
+
+        <!-- HERO -->
+        <section class="hero-bm">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-inner">
+                <span class="bm-badge">☠ Koleksi Ultra Langka</span>
+                <h1>Black<br><span>Market</span></h1>
+                <p>Tanaman paling langka dan bernilai tinggi di dunia.<br>Hanya untuk kolektor eksklusif GreenEra.</p>
+                <div class="bm-stats">
+                    <div class="bs"><span class="bn">47</span><span class="bl">Kolektor Aktif</span></div>
+                    <div class="bd"></div>
+                    <div class="bs"><span class="bn">Rp 50jt+</span><span class="bl">Nilai Tertinggi</span></div>
+                    <div class="bd"></div>
+                    <div class="bs"><span class="bn">100%</span><span class="bl">Terverifikasi</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TICKER -->
+        <div class="ticker-wrap">
+            <div class="ticker-track">
+                <span>🌿 Variegata Monstera · Rp 18.500.000</span>
+                <span>☠ Amorphophallus titanum · Rp 45.000.000</span>
+                <span>🌸 Rothschild Orchid · Rp 32.000.000</span>
+                <span>🌵 Ariocarpus retusus · Rp 12.000.000</span>
+                <span>🍃 Philodendron Spiritus · Rp 28.000.000</span>
+                <span>🌺 Kadupul Flower · Priceless</span>
+                <span>🌿 Variegata Monstera · Rp 18.500.000</span>
+                <span>☠ Amorphophallus titanum · Rp 45.000.000</span>
+                <span>🌸 Rothschild Orchid · Rp 32.000.000</span>
+                <span>🌵 Ariocarpus retusus · Rp 12.000.000</span>
+                <span>🍃 Philodendron Spiritus · Rp 28.000.000</span>
+                <span>🌺 Kadupul Flower · Priceless</span>
+            </div>
+        </div>
+
+        <!-- FILTER -->
+        <section class="bm-filter">
+            <div class="bm-container">
+                <div class="filter-bar">
+                    <button class="fb active" data-f="all">Semua</button>
+                    <button class="fb" data-f="kaktus">Kaktus Langka</button>
+                    <button class="fb" data-f="anggrek">Anggrek Eksotis</button>
+                    <button class="fb" data-f="daun">Daun Hias</button>
+                    <button class="fb" data-f="karnivora">Karnivora</button>
+                    <button class="fb" data-f="raksasa">Raksasa</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUK -->
+        <section class="bm-produk">
+            <div class="bm-container">
+                <div class="bm-grid" id="bmGrid">
+
+                    <!-- CARD 1 -->
+                    <div class="bm-card featured" data-k="daun">
+                        <div class="card-glow"></div>
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌿</div>
+                            <div class="bm-badge-top exclusive">★ EKSKLUSIF</div>
+                            <div class="bm-badge-stock low">Stok: 2</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Daun Hias</span>
+                                <span class="rarity legendary">◆ Legendary</span>
+                            </div>
+                            <h3>Monstera Albo Variegata</h3>
+                            <p class="bm-desc">Mutasi langka dengan pola putih susu organik yang tak bisa diprediksi. Setiap daun unik seperti sidik jari.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Tropis</span>
+                                <span>💧 Sedang</span>
+                                <span>☀ Teduh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 18.500.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 25jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Monstera Albo Variegata" data-harga="18500000" data-icon="🌿" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="bm-card" data-k="raksasa">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">☠️</div>
+                            <div class="bm-badge-top rare">◆ LANGKA</div>
+                            <div class="bm-badge-stock critical">Stok: 1</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Raksasa</span>
+                                <span class="rarity mythic">◆ Mythic</span>
+                            </div>
+                            <h3>Amorphophallus titanum</h3>
+                            <p class="bm-desc">Bunga terbesar dan terbau di dunia. Berbunga hanya sekali dalam 7–10 tahun. Ditemukan di hutan Sumatra.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Tropis</span>
+                                <span>💧 Tinggi</span>
+                                <span>☀ Penuh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 45.000.000</p>
+                                    <p class="bm-old">Koleksi museum</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Amorphophallus titanum" data-harga="45000000" data-icon="☠️" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="bm-card" data-k="anggrek">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌸</div>
+                            <div class="bm-badge-top exclusive">★ EKSKLUSIF</div>
+                            <div class="bm-badge-stock low">Stok: 3</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Anggrek Eksotis</span>
+                                <span class="rarity legendary">◆ Legendary</span>
+                            </div>
+                            <h3>Rothschild's Orchid</h3>
+                            <p class="bm-desc">Anggrek paling mahal di dunia. Tumbuh hanya di Gunung Kinabalu, Borneo, pada ketinggian 1.500–1.700 mdpl.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Sejuk</span>
+                                <span>💧 Sedang</span>
+                                <span>☀ Teduh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 32.000.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 40jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Rothschild's Orchid" data-harga="32000000" data-icon="🌸" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="bm-card" data-k="kaktus">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌵</div>
+                            <div class="bm-badge-top rare">◆ LANGKA</div>
+                            <div class="bm-badge-stock low">Stok: 4</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Kaktus Langka</span>
+                                <span class="rarity epic">◆ Epic</span>
+                            </div>
+                            <h3>Ariocarpus retusus</h3>
+                            <p class="bm-desc">Kaktus batu dari gurun Meksiko yang tumbuh sangat lambat. Usia spesimen ini diperkirakan 80–100 tahun.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Gurun</span>
+                                <span>💧 Minim</span>
+                                <span>☀ Penuh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 12.000.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 15jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Ariocarpus retusus" data-harga="12000000" data-icon="🌵" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 5 -->
+                    <div class="bm-card" data-k="daun">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🍃</div>
+                            <div class="bm-badge-top exclusive">★ EKSKLUSIF</div>
+                            <div class="bm-badge-stock low">Stok: 2</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Daun Hias</span>
+                                <span class="rarity legendary">◆ Legendary</span>
+                            </div>
+                            <h3>Philodendron Spiritus Sancti</h3>
+                            <p class="bm-desc">Philodendron terlangka di bumi. Hanya tumbuh liar di satu tebing di Espírito Santo, Brasil. Nyaris punah.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Tropis</span>
+                                <span>💧 Tinggi</span>
+                                <span>☀ Teduh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 28.000.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 35jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Philodendron Spiritus Sancti" data-harga="28000000" data-icon="🍃" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 6 -->
+                    <div class="bm-card" data-k="karnivora">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🪤</div>
+                            <div class="bm-badge-top rare">◆ LANGKA</div>
+                            <div class="bm-badge-stock low">Stok: 5</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Karnivora</span>
+                                <span class="rarity epic">◆ Epic</span>
+                            </div>
+                            <h3>Nepenthes rajah</h3>
+                            <p class="bm-desc">Kantong semar raksasa dari Borneo. Mampu menjebak tikus kecil. Salah satu tumbuhan karnivora terbesar di dunia.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Lembab</span>
+                                <span>💧 Tinggi</span>
+                                <span>☀ Teduh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 9.500.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 12jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Nepenthes rajah" data-harga="9500000" data-icon="🪤" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 7 -->
+                    <div class="bm-card" data-k="anggrek">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌺</div>
+                            <div class="bm-badge-top exclusive">★ EKSKLUSIF</div>
+                            <div class="bm-badge-stock critical">Stok: 1</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Anggrek Eksotis</span>
+                                <span class="rarity mythic">◆ Mythic</span>
+                            </div>
+                            <h3>Kadupul Flower</h3>
+                            <p class="bm-desc">Bunga yang tak ternilai harganya. Mekar hanya di malam hari dan layu sebelum fajar. Tidak bisa dipanen hidup-hidup.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Tropis</span>
+                                <span>💧 Sedang</span>
+                                <span>🌙 Malam</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Priceless</p>
+                                    <p class="bm-old">Tidak dijual bebas</p>
+                                </div>
+                                <button class="btn-bm-bid" onclick="openBid(this)">
+                                    Tawar <i class="fa fa-gavel"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 8 -->
+                    <div class="bm-card" data-k="kaktus">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌵</div>
+                            <div class="bm-badge-top rare">◆ LANGKA</div>
+                            <div class="bm-badge-stock low">Stok: 3</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Kaktus Langka</span>
+                                <span class="rarity epic">◆ Epic</span>
+                            </div>
+                            <h3>Discocactus horstii</h3>
+                            <p class="bm-desc">Kaktus kecil dari Brasil hampir punah di alam liar. Berbunga putih harum di malam hari, hanya mekar beberapa jam.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Gurun</span>
+                                <span>💧 Minim</span>
+                                <span>🌙 Malam</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 7.800.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 10jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Discocactus horstii" data-harga="7800000" data-icon="🌵" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 9 -->
+                    <div class="bm-card" data-k="karnivora">
+                        <div class="bm-img">
+                            <div class="bm-placeholder">🌱</div>
+                            <div class="bm-badge-top rare">◆ LANGKA</div>
+                            <div class="bm-badge-stock low">Stok: 4</div>
+                        </div>
+                        <div class="bm-info">
+                            <div class="bm-meta">
+                                <span class="bm-cat">Karnivora</span>
+                                <span class="rarity epic">◆ Epic</span>
+                            </div>
+                            <h3>Venus Flytrap Giant</h3>
+                            <p class="bm-desc">Varietas raksasa dari Venus Flytrap asli Carolina. Ukuran perangkap 3x lebih besar dari spesies standar, sangat langka.</p>
+                            <div class="bm-tags">
+                                <span>🌡 Sedang</span>
+                                <span>💧 Tinggi</span>
+                                <span>☀ Penuh</span>
+                            </div>
+                            <div class="bm-foot">
+                                <div>
+                                    <p class="bm-price">Rp 5.500.000</p>
+                                    <p class="bm-old">Est. pasar: Rp 7jt</p>
+                                </div>
+                                <button class="btn-bm-buy" data-nama="Venus Flytrap Giant" data-harga="5500000" data-icon="🌱" onclick="addToCart(this)">
+                                    Beli <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <span>☠️</span>
+                    <p>Tidak ada tanaman di kategori ini.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO STRIP -->
+        <section class="info-strip">
+            <div class="bm-container">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fa fa-shield-alt"></i>
+                        <h4>Terverifikasi Ahli</h4>
+                        <p>Setiap tanaman diverifikasi oleh botanis bersertifikat sebelum dijual.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa fa-box"></i>
+                        <h4>Packaging Premium</h4>
+                        <p>Dikemas khusus dengan sistem pelindung agar tanaman sampai dalam kondisi sempurna.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa fa-certificate"></i>
+                        <h4>Sertifikat Keaslian</h4>
+                        <p>Setiap pembelian disertai sertifikat keaslian dan asal-usul tanaman.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa fa-headset"></i>
+                        <h4>Konsultasi Eksklusif</h4>
+                        <p>Dapatkan akses konsultasi langsung dengan pakar tanaman langka kami.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 GreenEra Black Market · Akses Terbatas · Semua hak dilindungi</p>
+        </footer>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" style="position:fixed;bottom:2rem;right:2rem;background:#0a0f0a;
+            border:0.5px solid rgba(201,168,76,0.4);border-radius:12px;padding:14px 20px;
+            display:flex;align-items:center;gap:12px;font-size:13.5px;color:#e8e8d8;
+            box-shadow:0 8px 32px rgba(0,0,0,0.6);transform:translateY(80px);opacity:0;
+            transition:all 0.35s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;">
+            <span id="toastIcon" style="font-size:22px">🌿</span>
+            <div>
+                <p style="margin:0;font-weight:500" id="toastName"></p>
+                <p style="margin:0;font-size:11.5px;color:rgba(232,232,216,0.5)">Ditambahkan ke keranjang</p>
+            </div>
+            <a href="checkout.html" style="margin-left:8px;font-size:12px;color:#c9a84c;
+                text-decoration:none;border:0.5px solid rgba(201,168,76,0.3);padding:5px 12px;
+                border-radius:100px;pointer-events:all;">Lihat 🛒</a>
+        </div>
+
+    </div>
+
+    <!-- BID MODAL -->
+    <div class="modal-overlay hidden" id="bidModal">
+        <div class="modal-box">
+            <div class="modal-icon">🪴</div>
+            <h2>Ajukan Penawaran</h2>
+            <p>Masukkan harga penawaran kamu untuk tanaman ini. Tim kami akan menghubungi dalam 1x24 jam.</p>
+            <input type="number" class="bid-input" id="bidInput" placeholder="Masukkan nominal (Rp)">
+            <div class="modal-btns">
+                <button class="btn-modal-cancel" onclick="closeBid()">Batal</button>
+                <button class="btn-modal-submit" onclick="submitBid()">Kirim Penawaran</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CART
+        function addToCart(btn) {
+            const nama = btn.dataset.nama, harga = parseInt(btn.dataset.harga), icon = btn.dataset.icon;
+            let cart = JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+            const idx = cart.findIndex(i => i.nama === nama);
+            if (idx > -1) cart[idx].qty += 1; else cart.push({ nama, harga, icon, qty: 1 });
+            localStorage.setItem('greenera_cart', JSON.stringify(cart));
+            updateCartBadge(); showToast(nama, icon);
+            const ori = btn.innerHTML;
+            btn.innerHTML = '✓ Ditambahkan!'; btn.style.background = '#c9a84c'; btn.style.color = '#080c08';
+            setTimeout(() => { btn.innerHTML = ori; btn.style.background = ''; btn.style.color = ''; }, 1500);
+        }
+        function updateCartBadge() {
+            const total = JSON.parse(localStorage.getItem('greenera_cart') || '[]').reduce((s,i) => s+i.qty, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+        }
+        let toastTimer;
+        function showToast(nama, icon) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastName').textContent = nama;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.style.transform = 'translateY(0)'; toast.style.opacity = '1';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.transform = 'translateY(80px)'; toast.style.opacity = '0'; }, 2800);
+        }
+
+        // ACCESS GATE
+        function checkAccess() {
+            const val = document.getElementById('gateInput').value.trim();
+            const hint = document.getElementById('gateHint');
+            if (val === 'GREENERA666' || val === 'blackmarket') {
+                document.getElementById('gateOverlay').style.opacity = '0';
+                document.getElementById('gateOverlay').style.pointerEvents = 'none';
+                setTimeout(() => {
+                    document.getElementById('gateOverlay').style.display = 'none';
+                    document.getElementById('bmContent').classList.remove('hidden');
+                }, 500);
+            } else {
+                hint.textContent = 'Kode akses salah. Coba lagi.';
+                hint.style.color = '#e57373';
+                document.getElementById('gateInput').style.borderColor = '#e57373';
+            }
+        }
+        document.getElementById('gateInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkAccess(); });
+
+        // FILTER
+        const fbs = document.querySelectorAll('.fb');
+        const cards = document.querySelectorAll('.bm-card');
+        const emptyState = document.getElementById('emptyState');
+        fbs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                fbs.forEach(b => b.classList.remove('active')); btn.classList.add('active');
+                const f = btn.dataset.f; let visible = 0;
+                cards.forEach(card => { const match = f==='all'||card.dataset.k===f; card.style.display = match?'flex':'none'; card.style.flexDirection = match?'column':''; if(match) visible++; });
+                emptyState.style.display = visible === 0 ? 'flex' : 'none';
+            });
+        });
+
+        // PARTICLES
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div'); p.className = 'particle';
+            p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*6}s;animation-duration:${4+Math.random()*4}s;width:${2+Math.random()*3}px;height:${2+Math.random()*3}px;opacity:${0.1+Math.random()*0.3}`;
+            container.appendChild(p);
+        }
+
+        // BID MODAL
+        function openBid() { document.getElementById('bidModal').classList.remove('hidden'); }
+        function closeBid() { document.getElementById('bidModal').classList.add('hidden'); }
+        function submitBid() {
+            const val = document.getElementById('bidInput').value;
+            if (!val || val < 1000000) { alert('Penawaran minimal Rp 1.000.000'); return; }
+            closeBid();
+            alert('Penawaran kamu sebesar Rp ' + Number(val).toLocaleString('id-ID') + ' telah diterima!');
+        }
+
+        updateCartBadge();
+    </script>
+
+</body>
+</html>

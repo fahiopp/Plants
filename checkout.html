@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEra — Checkout</title>
+    <link rel="icon" type="image/png" href="Greenera_Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="checkouts.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="Uprak_Greenera.html" class="logo">GreenEra</a>
+        <ul class="nav-links">
+            <li><a href="Uprak_Greenera.html">Home</a></li>
+            <li><a href="Uprak_Greenera.html#produk">Produk</a></li>
+            <li><a href="Uprak_Greenera.html#kategori">Kategori</a></li>
+            <li><a href="Uprak_Greenera.html#kontak">Kontak</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="checkout.html" style="position:relative;text-decoration:none">
+                <i class="fa fa-shopping-basket" style="color:var(--text-muted);font-size:14px"></i>
+                <span id="cartBadge" style="display:none;position:absolute;top:-7px;right:-8px;
+                    background:var(--green-primary);color:#0d1a0f;font-size:9px;font-weight:700;
+                    width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center">0</span>
+            </a>
+            <a href="Login_Greenera.html" class="btn-logout">Keluar</a>
+        </div>
+    </nav>
+
+    <main class="checkout-main">
+        <div class="checkout-wrap">
+
+            <!-- KIRI: FORM -->
+            <div class="form-side">
+                <div class="breadcrumb">
+                    <a href="Uprak_Greenera.html">Home</a>
+                    <i class="fa fa-chevron-right"></i>
+                    <span>Checkout</span>
+                </div>
+
+                <h1>Checkout</h1>
+                <p class="sub">Lengkapi data pengiriman dan pembayaran kamu.</p>
+
+                <!-- STEP INDICATOR -->
+                <div class="steps">
+                    <div class="step active" id="step1-ind">
+                        <div class="step-circle">1</div>
+                        <span>Data Diri</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2-ind">
+                        <div class="step-circle">2</div>
+                        <span>Pengiriman</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step3-ind">
+                        <div class="step-circle">3</div>
+                        <span>Pembayaran</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1 -->
+                <div class="form-step" id="step1">
+                    <h2>Data Diri</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nama Depan</label>
+                            <input type="text" id="namaDepan" placeholder="Contoh: Budi">
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Belakang</label>
+                            <input type="text" id="namaBelakang" placeholder="Contoh: Santoso">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="email@kamu.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor Telepon</label>
+                        <input type="tel" id="telepon" placeholder="+62 812-xxxx-xxxx">
+                    </div>
+                    <button class="btn-next" onclick="goToStep(2)">
+                        Lanjut ke Pengiriman <i class="fa fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="form-step hidden" id="step2">
+                    <h2>Alamat Pengiriman</h2>
+                    <div class="form-group">
+                        <label>Alamat Lengkap</label>
+                        <input type="text" placeholder="Jl. Contoh No. 12">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kota</label>
+                            <input type="text" placeholder="Surabaya">
+                        </div>
+                        <div class="form-group">
+                            <label>Kode Pos</label>
+                            <input type="text" placeholder="60111">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Provinsi</label>
+                        <input type="text" placeholder="Jawa Timur">
+                    </div>
+                    <div class="form-group">
+                        <label>Metode Pengiriman</label>
+                        <div class="radio-group">
+                            <label class="radio-card active-radio" onclick="selectRadio(this); setOngkir(15000)">
+                                <input type="radio" name="pengiriman" checked>
+                                <div class="radio-content">
+                                    <span class="radio-title">Reguler</span>
+                                    <span class="radio-sub">3–5 hari kerja</span>
+                                </div>
+                                <span class="radio-price">Rp 15.000</span>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this); setOngkir(30000)">
+                                <input type="radio" name="pengiriman">
+                                <div class="radio-content">
+                                    <span class="radio-title">Express</span>
+                                    <span class="radio-sub">1–2 hari kerja</span>
+                                </div>
+                                <span class="radio-price">Rp 30.000</span>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this); setOngkir(50000)">
+                                <input type="radio" name="pengiriman">
+                                <div class="radio-content">
+                                    <span class="radio-title">Same Day</span>
+                                    <span class="radio-sub">Hari ini juga</span>
+                                </div>
+                                <span class="radio-price">Rp 50.000</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-back-step" onclick="goToStep(1)"><i class="fa fa-arrow-left"></i> Kembali</button>
+                        <button class="btn-next" onclick="goToStep(3)">Lanjut ke Pembayaran <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="form-step hidden" id="step3">
+                    <h2>Metode Pembayaran</h2>
+                    <div class="payment-tabs">
+                        <button class="pay-tab active" onclick="selectPayTab(this,'transfer')">Transfer Bank</button>
+                        <button class="pay-tab" onclick="selectPayTab(this,'ewallet')">E-Wallet</button>
+                        <button class="pay-tab" onclick="selectPayTab(this,'cod')">COD</button>
+                    </div>
+
+                    <div class="pay-panel" id="transfer">
+                        <div class="bank-list">
+                            <label class="radio-card active-radio" onclick="selectRadio(this)">
+                                <input type="radio" name="bank" checked>
+                                <div class="radio-content"><span class="radio-title">BCA</span><span class="radio-sub">1234 5678 9012</span></div>
+                                <i class="fa fa-university" style="color:var(--green-primary)"></i>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this)">
+                                <input type="radio" name="bank">
+                                <div class="radio-content"><span class="radio-title">Mandiri</span><span class="radio-sub">9876 5432 1098</span></div>
+                                <i class="fa fa-university" style="color:var(--green-primary)"></i>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this)">
+                                <input type="radio" name="bank">
+                                <div class="radio-content"><span class="radio-title">BNI</span><span class="radio-sub">1122 3344 5566</span></div>
+                                <i class="fa fa-university" style="color:var(--green-primary)"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pay-panel hidden" id="ewallet">
+                        <div class="bank-list">
+                            <label class="radio-card active-radio" onclick="selectRadio(this)">
+                                <input type="radio" name="ew" checked>
+                                <div class="radio-content"><span class="radio-title">GoPay</span><span class="radio-sub">+62 812-3456-7890</span></div>
+                                <i class="fa fa-wallet" style="color:var(--green-primary)"></i>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this)">
+                                <input type="radio" name="ew">
+                                <div class="radio-content"><span class="radio-title">OVO</span><span class="radio-sub">+62 812-3456-7890</span></div>
+                                <i class="fa fa-wallet" style="color:var(--green-primary)"></i>
+                            </label>
+                            <label class="radio-card" onclick="selectRadio(this)">
+                                <input type="radio" name="ew">
+                                <div class="radio-content"><span class="radio-title">DANA</span><span class="radio-sub">+62 812-3456-7890</span></div>
+                                <i class="fa fa-wallet" style="color:var(--green-primary)"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pay-panel hidden" id="cod">
+                        <div class="cod-info">
+                            <i class="fa fa-truck"></i>
+                            <div>
+                                <p class="cod-title">Bayar di Tempat (COD)</p>
+                                <p class="cod-sub">Siapkan uang pas saat kurir tiba. COD tersedia untuk area Surabaya dan sekitarnya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:1.5rem">
+                        <label>Catatan <span style="color:var(--text-dim)">(opsional)</span></label>
+                        <textarea placeholder="Contoh: tolong dibungkus rapi ya..." rows="3"></textarea>
+                    </div>
+
+                    <div class="btn-row">
+                        <button class="btn-back-step" onclick="goToStep(2)"><i class="fa fa-arrow-left"></i> Kembali</button>
+                        <button class="btn-order" onclick="showSuccess()">Buat Pesanan <i class="fa fa-check"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KANAN: RINGKASAN -->
+            <div class="summary-side">
+                <div class="summary-box">
+                    <div class="summary-header">
+                        <h3>Keranjang Belanja</h3>
+                        <button class="btn-clear" onclick="clearCart()">Kosongkan</button>
+                    </div>
+
+                    <!-- EMPTY CART -->
+                    <div id="emptyCart" class="empty-cart">
+                        <span>🛒</span>
+                        <p>Keranjang masih kosong</p>
+                        <a href="Uprak_Greenera.html#kategori" class="btn-shop">Mulai Belanja</a>
+                    </div>
+
+                    <!-- ITEM LIST -->
+                    <div id="itemList" class="item-list"></div>
+
+                    <!-- SUMMARY -->
+                    <div id="summaryBottom" style="display:none">
+                        <div class="divider"></div>
+
+                        <div class="promo-wrap">
+                            <input type="text" class="promo-input" id="promoInput" placeholder="Kode promo">
+                            <button class="btn-promo" onclick="applyPromo()">Pakai</button>
+                        </div>
+                        <p class="promo-msg" id="promoMsg"></p>
+
+                        <div class="divider"></div>
+
+                        <div class="summary-rows">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotalVal">Rp 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkos Kirim</span>
+                                <span id="ongkirVal">Rp 15.000</span>
+                            </div>
+                            <div class="summary-row diskon" id="diskonRow" style="display:none">
+                                <span>Diskon Promo</span>
+                                <span id="diskonVal">- Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="totalVal">Rp 0</span>
+                        </div>
+
+                        <div class="garansi">
+                            <i class="fa fa-shield-alt"></i>
+                            <span>Transaksi dijamin aman oleh GreenEra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-icon">✅</div>
+            <h2>Pesanan Berhasil!</h2>
+            <p id="modalDesc">Terima kasih telah berbelanja di GreenEra. Pesananmu sedang diproses.</p>
+            <div class="order-code">Kode Pesanan: <strong id="orderCode">#GE-2025-0001</strong></div>
+            <a href="Uprak_Greenera.html" class="btn-home" onclick="clearCart()">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 GreenEra · Semua hak dilindungi</p>
+    </footer>
+
+    <script>
+        // ── STATE ──
+        let ongkir = 15000;
+        let diskon = 0;
+
+        // ── FORMAT RUPIAH ──
+        function formatRp(n) {
+            return 'Rp ' + n.toLocaleString('id-ID');
+        }
+
+        // ── LOAD CART ──
+        function getCart() {
+            return JSON.parse(localStorage.getItem('greenera_cart') || '[]');
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('greenera_cart', JSON.stringify(cart));
+        }
+
+        // ── RENDER CART ──
+        function renderCart() {
+            const cart = getCart();
+            const itemList = document.getElementById('itemList');
+            const emptyCart = document.getElementById('emptyCart');
+            const summaryBottom = document.getElementById('summaryBottom');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'flex';
+                itemList.style.display = 'none';
+                summaryBottom.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            itemList.style.display = 'flex';
+            summaryBottom.style.display = 'block';
+
+            itemList.innerHTML = cart.map((item, idx) => `
+                <div class="order-item">
+                    <div class="item-icon">${item.icon}</div>
+                    <div class="item-detail">
+                        <span class="item-name">${item.nama}</span>
+                        <span class="item-price-unit">${formatRp(item.harga)} / pcs</span>
+                    </div>
+                    <div class="item-qty-ctrl">
+                        <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+                        <span class="qty-num">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">${formatRp(item.harga * item.qty)}</span>
+                        <button class="btn-remove" onclick="removeItem(${idx})"><i class="fa fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateSummary();
+            updateCartBadge();
+        }
+
+        // ── QTY ──
+        function changeQty(idx, delta) {
+            const cart = getCart();
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(idx) {
+            const cart = getCart();
+            cart.splice(idx, 1);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem('greenera_cart');
+            renderCart();
+        }
+
+        // ── SUMMARY ──
+        function updateSummary() {
+            const cart = getCart();
+            const subtotal = cart.reduce((s, i) => s + i.harga * i.qty, 0);
+            const total = subtotal + ongkir - diskon;
+
+            document.getElementById('subtotalVal').textContent = formatRp(subtotal);
+            document.getElementById('ongkirVal').textContent = formatRp(ongkir);
+            document.getElementById('totalVal').textContent = formatRp(Math.max(0, total));
+
+            if (diskon > 0) {
+                document.getElementById('diskonRow').style.display = 'flex';
+                document.getElementById('diskonVal').textContent = '- ' + formatRp(diskon);
+            }
+        }
+
+        function setOngkir(val) {
+            ongkir = val;
+            updateSummary();
+        }
+
+        // ── PROMO ──
+        function applyPromo() {
+            const kode = document.getElementById('promoInput').value.trim().toUpperCase();
+            const msg  = document.getElementById('promoMsg');
+            const cart = getCart();
+            const subtotal = cart.reduce((s, i) => s + i.harga * i.qty, 0);
+
+            const promos = {
+                'GREENERA10': Math.round(subtotal * 0.1),
+                'GREENERA20': Math.round(subtotal * 0.2),
+                'GRATIS':     ongkir,
+            };
+
+            if (promos[kode] !== undefined) {
+                diskon = promos[kode];
+                msg.textContent = '✓ Promo berhasil diterapkan!';
+                msg.style.color = 'var(--green-primary)';
+            } else if (kode === '') {
+                msg.textContent = 'Masukkan kode promo terlebih dahulu.';
+                msg.style.color = 'var(--text-muted)';
+            } else {
+                diskon = 0;
+                msg.textContent = '✗ Kode promo tidak valid.';
+                msg.style.color = '#e57373';
+            }
+            updateSummary();
+        }
+
+        // ── CART BADGE ──
+        function updateCartBadge() {
+            const cart = getCart();
+            const total = cart.reduce((s, i) => s + i.qty, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) {
+                badge.textContent = total;
+                badge.style.display = total > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // ── STEPS ──
+        function goToStep(n) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('step' + n).classList.remove('hidden');
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.toggle('active', i < n);
+                s.classList.toggle('done', i < n - 1);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectRadio(el) {
+            const group = el.closest('.radio-group, .bank-list');
+            if (group) group.querySelectorAll('.radio-card').forEach(c => c.classList.remove('active-radio'));
+            el.classList.add('active-radio');
+        }
+
+        function selectPayTab(btn, panel) {
+            document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.pay-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(panel).classList.remove('hidden');
+        }
+
+        // ── SUCCESS ──
+        function showSuccess() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Keranjang kamu masih kosong!');
+                return;
+            }
+            const nama  = document.getElementById('namaDepan').value || 'Pelanggan';
+            const kode  = '#GE-' + Date.now().toString().slice(-6);
+            document.getElementById('modalDesc').textContent =
+                `Terima kasih, ${nama}! Pesananmu sedang diproses dan akan segera dikirim.`;
+            document.getElementById('orderCode').textContent = kode;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            localStorage.removeItem('greenera_cart');
+        }
+
+        // ── INIT ──
+        renderCart();
+    </script>
+
+</body>
+</html>
